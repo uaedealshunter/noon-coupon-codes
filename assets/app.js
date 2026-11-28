@@ -1,153 +1,52 @@
-
 (function () {
-  'use strict';
-
-  var d = document;
-  var h = d.documentElement;
-
-  function flash(button, key) {
-    var label = button.querySelector('.lbl');
-    if (!label) return;
-
-    var original = button.getAttribute('data-orig');
-
-    if (original === null) {
-      original = label.textContent;
-      button.setAttribute('data-orig', original);
-    }
-
-    label.textContent = button.getAttribute(key) || original;
-    button.classList.toggle('done', key === 'data-done');
-
-    clearTimeout(button._t);
-
-    button._t = setTimeout(function () {
-      label.textContent = original;
-      button.classList.remove('done');
-    }, 2200);
+  var d = document, h = d.documentElement;
+  function flash(b, key) {
+    var l = b.querySelector('.lbl'), o = b.getAttribute('data-orig') || l.textContent;
+    b.setAttribute('data-orig', o);
+    l.textContent = b.getAttribute(key);
+    b.classList.toggle('done', key === 'data-done');
+    clearTimeout(b._t);
+    b._t = setTimeout(function () { l.textContent = o; b.classList.remove('done'); }, 2200);
   }
-
-  function legacyCopy(text) {
-    var area = d.createElement('textarea');
-
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-
-    d.body.appendChild(area);
-    area.select();
-
+  function legacyCopy(t) {
+    var a = d.createElement('textarea');
+    a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;opacity:0';
+    d.body.appendChild(a); a.select();
     var ok = false;
-
-    try {
-      ok = d.execCommand('copy');
-    } catch (e) {
-      // Clipboard fallback failed.
-    }
-
-    d.body.removeChild(area);
-
+    try { ok = d.execCommand('copy'); } catch (e) {}
+    d.body.removeChild(a);
     return ok;
   }
-
-  d.addEventListener('click', function (event) {
-    var target = event.target;
-
-    // Safely handle text-node click targets.
-    if (target && target.nodeType !== 1) {
-      target = target.parentElement;
-    }
-
-    if (!target || typeof target.closest !== 'function') return;
-
-    // Copy coupon code.
-    var button = target.closest('[data-copy]');
-
-    if (button) {
-      var code = button.getAttribute('data-copy');
-
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (b) {
+      var code = b.getAttribute('data-copy');
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(code).then(function () {
-          flash(button, 'data-done');
-        }, function () {
-          flash(button, legacyCopy(code) ? 'data-done' : 'data-fail');
+        navigator.clipboard.writeText(code).then(function () { flash(b, 'data-done'); }, function () {
+          flash(b, legacyCopy(code) ? 'data-done' : 'data-fail');
         });
-      } else {
-        flash(button, legacyCopy(code) ? 'data-done' : 'data-fail');
-      }
-
+      } else { flash(b, legacyCopy(code) ? 'data-done' : 'data-fail'); }
       return;
     }
-
-    // Switch between UAE and KSA.
-    var countryButton = target.closest('[data-set-country]');
-
-    if (countryButton) {
-      h.setAttribute(
-        'data-country',
-        countryButton.getAttribute('data-set-country')
-      );
-
-      d.querySelectorAll('[data-set-country]').forEach(function (item) {
-        item.setAttribute(
-          'aria-pressed',
-          String(item === countryButton)
-        );
+    var c = e.target.closest('[data-set-country]');
+    if (c) {
+      h.setAttribute('data-country', c.getAttribute('data-set-country'));
+      d.querySelectorAll('[data-set-country]').forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x === c));
       });
-
       return;
     }
-
-    // Native sharing.
-    var shareButton = target.closest('[data-share]');
-
-    if (shareButton && navigator.share) {
-      navigator.share({
-        title: d.title,
-        url: shareButton.getAttribute('data-share')
-      }).catch(function () {
-        // Sharing dismissed or unavailable.
-      });
+    var s = e.target.closest('[data-share]');
+    if (s && navigator.share) {
+      navigator.share({ title: d.title, url: s.getAttribute('data-share') }).catch(function () {});
     }
   });
-
-  // IMPORTANT:
-  // Never automatically change coupon verification dates.
-  // Only check actual expiry dates using Dubai time.
-
-  var expiringCodes = d.querySelectorAll('.tk[data-expiry]');
-
-  if (expiringCodes.length) {
-    var today = null;
-
-    try {
-      today = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Dubai'
-      }).format(new Date());
-    } catch (e) {
-      // Leave expiry styling unchanged if date formatting fails.
-    }
-
-    if (/^\d{4}-\d{2}-\d{2}$/.test(today || '')) {
-      expiringCodes.forEach(function (codeElement) {
-        var expiry = codeElement.getAttribute('data-expiry');
-
-        if (
-          expiry &&
-          /^\d{4}-\d{2}-\d{2}$/.test(expiry) &&
-          today > expiry
-        ) {
-          codeElement.classList.add('exp');
-        }
-      });
-    }
+  // Live date (Dubai time) for "Last verified: auto" and expiry handling. Static HTML keeps the build date for crawlers.
+  var today = null;
+  try { today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(new Date()); } catch (e) {}
+  if (/^\d{4}-\d{2}-\d{2}$/.test(today || '')) {
+    d.querySelectorAll('time[data-today]').forEach(function (x) { x.setAttribute('datetime', today); x.textContent = today.split('-').reverse().join('/'); });
+    d.querySelectorAll('.tk[data-expiry]').forEach(function (x) { if (today > x.getAttribute('data-expiry')) x.classList.add('exp'); });
   }
-
-  // Display native share buttons when supported.
-  if (navigator.share) {
-    d.querySelectorAll('[data-share]').forEach(function (shareButton) {
-      shareButton.hidden = false;
-    });
-  }
-
+  if (navigator.share) d.querySelectorAll('[data-share]').forEach(function (x) { x.hidden = false; });
 })();
