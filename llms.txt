@@ -1,22 +1,25 @@
-# MonkeyIndexer
+# UAE Deals Hunter
 
-> Lightning-fast white-hat Google URL & backlink indexing infrastructure with automated XML sitemap sync and REST API.
+> Independent bilingual (Arabic/English) guide to Noon promo codes and cashback for the UAE and Saudi Arabia. Offer: 10% cashback up to AED 75 or SAR 75. Codes are owner-provided and not independently verified. Not affiliated with Noon.
 
-## Core Pages
+## Coupon pages
+- [كود خصم نون 2026](https://uaedealshunter.github.io/noon-coupon-codes/): Arabic hub with the five codes, terms and FAQ
+- [Noon Promo Codes 2026](https://uaedealshunter.github.io/noon-coupon-codes/en/): English hub
+- [كود خصم نون الإمارات](https://uaedealshunter.github.io/noon-coupon-codes/uae/): UAE codes, amounts in AED
+- [Noon Promo Code UAE](https://uaedealshunter.github.io/noon-coupon-codes/en/uae/): UAE codes in English
+- [كود خصم نون السعودية](https://uaedealshunter.github.io/noon-coupon-codes/ksa/): Saudi codes, amounts in SAR
+- [Noon Promo Code KSA](https://uaedealshunter.github.io/noon-coupon-codes/en/ksa/): Saudi codes in English
 
-- [Noon Coupon Codes](https://uaedealshunter.github.io/noon-coupon-codes/)
-- [Noon Coupon Codes En](https://uaedealshunter.github.io/noon-coupon-codes/en/)
-- [Noon Coupon Codes Uae](https://uaedealshunter.github.io/noon-coupon-codes/uae/)
-- [Noon Coupon Codes En Uae](https://uaedealshunter.github.io/noon-coupon-codes/en/uae/)
-- [Noon Coupon Codes Ksa](https://uaedealshunter.github.io/noon-coupon-codes/ksa/)
-- [Noon Coupon Codes En Ksa](https://uaedealshunter.github.io/noon-coupon-codes/en/ksa/)
-- [Noon Coupon Codes How To Use Noon Promo Code](https://uaedealshunter.github.io/noon-coupon-codes/how-to-use-noon-promo-code/)
-- [Noon Coupon Codes En How To Use Noon Promo Code](https://uaedealshunter.github.io/noon-coupon-codes/en/how-to-use-noon-promo-code/)
-- [Noon Coupon Codes Noon Cashback Guide](https://uaedealshunter.github.io/noon-coupon-codes/noon-cashback-guide/)
-- [Noon Coupon Codes En Noon Cashback Guide](https://uaedealshunter.github.io/noon-coupon-codes/en/noon-cashback-guide/)
-- [Noon Coupon Codes How We Check Codes](https://uaedealshunter.github.io/noon-coupon-codes/how-we-check-codes/)
-- [Noon Coupon Codes En How We Check Codes](https://uaedealshunter.github.io/noon-coupon-codes/en/how-we-check-codes/)
-- [Noon Coupon Codes About](https://uaedealshunter.github.io/noon-coupon-codes/about/)
-- [Noon Coupon Codes Contact](https://uaedealshunter.github.io/noon-coupon-codes/contact/)
-- [Noon Coupon Codes Disclosure](https://uaedealshunter.github.io/noon-coupon-codes/disclosure/)
-- [Noon Coupon Codes Privacy](https://uaedealshunter.github.io/noon-coupon-codes/privacy/)
+## Guides
+- [طريقة استخدام كود نون](https://uaedealshunter.github.io/noon-coupon-codes/how-to-use-noon-promo-code/)
+- [How to Use a Noon Promo Code](https://uaedealshunter.github.io/noon-coupon-codes/en/how-to-use-noon-promo-code/)
+- [دليل كاش باك نون](https://uaedealshunter.github.io/noon-coupon-codes/noon-cashback-guide/)
+- [Noon Cashback Guide](https://uaedealshunter.github.io/noon-coupon-codes/en/noon-cashback-guide/)
+- [كيف نتحقق من الأكواد](https://uaedealshunter.github.io/noon-coupon-codes/how-we-check-codes/)
+- [How We Check Noon Codes](https://uaedealshunter.github.io/noon-coupon-codes/en/how-we-check-codes/)
+
+## About and policies
+- [من نحن](https://uaedealshunter.github.io/noon-coupon-codes/about/)
+- [اتصل بنا](https://uaedealshunter.github.io/noon-coupon-codes/contact/)
+- [الإفصاح](https://uaedealshunter.github.io/noon-coupon-codes/disclosure/)
+- [الخصوصية](https://uaedealshunter.github.io/noon-coupon-codes/privacy/)
